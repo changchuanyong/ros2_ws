@@ -45,6 +45,7 @@
 
 | AI / 工具 | 运行环境 | 主要负责 | 最近同步 | 备注 |
 | --- | --- | --- | --- | --- |
+| Codex Desktop / droq-onset-30k | Windows 产物复核、Jetson Orin GPU | T-0074 DroQ 30k 起音奖励修复 | 2026-11-28 22:31 | 修复后 30,056 独立单音验收 8/8，已归档检查点、报告和逐毫秒诊断。 |
 | Codex Desktop / release-review | Windows 静态检查、Ubuntu 22.04 WSL | T-0064 剩余改动发布复核 | 2026-11-17 11:13 | 19 个文件分三组提交，60 项专项测试通过；暂停的《两只老虎》复验留在本地 |
 | Codex Desktop / droq-repro | Windows、Ubuntu 22.04 WSL、Jetson CPU MuJoCo | T-0061～T-0063 | 2026-11-17 10:52 | T-0063 仓内 RoboPianist 通过 6 项 WSL 测试；Jetson 无同级检出、无 SoundFont 时直接步进、训练评估和冻结重放均通过 |
 | Codex Desktop / learning-mainline-doc | Windows 文档编辑 | T-0050 强化学习主线与臂手课程决策文档 | 2026-11-14 09:35 | 文档完成、占用释放；11 个链接及差异/格式静态检查通过，17 个其他已有改动文件哈希未变；未运行训练/仿真/真机 |
@@ -89,6 +90,7 @@
 
 | 任务号 | 任务 | 负责人 | 状态 | 涉及文件 / 包 | 开始 | 最近更新 | 说明 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| T-0074 | DroQ 30k 起音奖励修复 | Codex Desktop / droq-onset-30k | 完成 | `.validation/droq-onset-30k/`、Jetson 同名隔离实验、台账自身行 | 2026-11-28 22:16 | 2026-11-28 22:31 | 修复后的 30,056 通过原严格单音验收 8/8，起音/释放/音长误差 0/+20/+20 ms。采用该档作为 30k 单音基线，26,408 保留为回退点。 |
 | T-0064 | 复核剩余钢琴工程改动并分组发布 | Codex Desktop / release-review | 完成 | 直接控制 RL、SkyPiano/PianoVAM、工程文档与本台账 | 2026-11-17 11:08 | 2026-11-17 11:13 | 用户确认按三组公开推送；19 个文件通过审查，暂停的《两只老虎》复验脚本和测试留在本地 |
 | T-0063 | 将 RM75/L20 RoboPianist 仿真运行时迁入顶层 `third_party` | Codex Desktop / droq-repro | 完成 | `third_party/robopianist/`、`experiments/droq_single_note/`、`experiments/robopianist_rl/`、`docs/piano_learning_mainline.md`、本台账自身行 | 2026-11-17 10:39 | 2026-11-17 10:52 | 复用 37 个仓内网格，训练和重放默认使用仓内源码。Ubuntu 隔离验证 6 项通过；Jetson 无同级检出、无 SoundFont 直接步进（47 维）、2 步训练和完整 MIDI 评估、冻结重放均通过 |
 | T-0062 | 将 RoboPianist RM75 训练工程迁入工作空间 | Codex Desktop / droq-repro | 完成 | `experiments/robopianist_rl/`、`experiments/droq_single_note/` 的入口和说明、`docs/piano_learning_mainline.md`、`docs/piano_imitation_data.md`、本台账自身行 | 2026-11-17 10:21 | 2026-11-17 10:25 | 已迁入全部 13 个训练工程工作文件；仓内默认路径在无旧目录的隔离副本通过源码锁校验和 5 项测试。保留外部 `robopianist` 环境依赖，旧训练目录由用户处理 |
@@ -161,6 +163,7 @@
 
 | 路径 | 占用者 | 开始 | 状态 | 说明 |
 | --- | --- | --- | --- | --- |
+| `.validation/droq-onset-30k/`、Jetson `~/mjlab_droq_t0070/followup_16env/droq_onset_30k/`、台账 T-0074 自身行 | Codex Desktop / droq-onset-30k | 2026-11-28 22:16 | 已释放 | 2026-11-28 22:31，训练、独立评估、产物归档与哈希复核完成。 |
 | 本台账 T-0064 自身行及看板表格结构 | Codex Desktop / release-review | 2026-11-17 11:13 | 已释放 | 复核完成，表头已移到条目前，历史占用条目原文保留 |
 | `third_party/robopianist/`、`experiments/droq_single_note/`、`experiments/robopianist_rl/`、`docs/piano_learning_mainline.md`、本台账自身行 | Codex Desktop / droq-repro | 2026-11-17 10:52 | 已释放 | T-0063 仿真运行时和入口迁移通过隔离验证 |
 | `experiments/robopianist_rl/`、`experiments/droq_single_note/{reproduce.py,README.md,test_reproduce.py}`、`docs/piano_learning_mainline.md`、`docs/piano_imitation_data.md`、本台账自身行 | Codex Desktop / droq-repro | 2026-11-17 10:25 | 已释放 | T-0062 迁移完成并核对新布局 |
@@ -227,6 +230,7 @@
 
 | 记录号 | 时间 | AI | 类型 | 涉及文件 | 改了什么 | 验证 | commit | 遗留 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C-20261128-23 | 2026-11-28 22:31 | Codex Desktop / droq-onset-30k | fix/test | T-0074；`.validation/droq-onset-30k/`、Jetson 隔离目录、本台账 | 用冻结环境逐毫秒复现 26,408 和旧 30,056。首次触键 359–360/362 ms，首个过阈 512/537 ms，500–550 ms 过阈 39/14 子步而步末均已按下。仅将此步目标键奖励切换为 1 ms 子步占比；旧 replay 剔除该步 1,008 条并保留 18,992 条。从 26,408 以 64 env、UTD=1 续训 +3,648 transitions、+57 批和 +3,648 更新。 | Jetson GPU：8 项成对奖励检查通过，两个旧档各 8 回合轨迹复现；新 30,056 独立重载探针逐值一致，seed101/202 各 4 env，严格 8/8，F1=1，起音/释放/音长 0/+20/+20 ms。零额外音、漏音、误触、异常碰撞和限位，谱窗接触 100%，峰值约 2.33 N。Windows 复核 7 个产物哈希和逐环境门控，配置仅奖励字段不同。 | 未提交 | 30,056 为已通过的 30k 单音基线；28,200 保留权重，按计划无需独立评估。仅 Jetson 仿真，未覆盖多音或真机。 |
 | C-20261117-05 | 2026-11-17 11:13 | Codex Desktop / release-review | chore | 直接控制 RL、SkyPiano/PianoVAM、工程文档与本台账，共 19 文件 | 用户确认公开发布范围；按直接控制、数据工具、项目文档分组。修复任务看板和文件占用表渲染，保留历史条目原文 | Ubuntu 22.04 WSL 专项 Pytest 60 项通过、1 个测试模块因未安装 MuJoCo 跳过；Windows 核对 Python 语法和 Markdown 仓内链接 | 分三组提交 | T-0037 暂停，缺基准的复验脚本与测试留本地；本轮未跑 MuJoCo 或真机 |
 | C-20261117-04 | 2026-11-17 10:52 | Codex Desktop / droq-repro | feat | `third_party/robopianist/`、`experiments/droq_single_note/`、`experiments/robopianist_rl/`、本台账自身行；结果 `.validation/droq-single-note-t0063/` | 仿真源码与任务放到顶层；复用仓内网格和合成谱，声音录制为显式选项；原同级检出保留 | Ubuntu 22.04 WSL 无同级检出、无 SoundFont 的隔离副本 6 项测试通过。Jetson CPU MuJoCo 同布局 47 维直接复位和步进、2 步训练及完整 MIDI 评估、冻结模型重放 F1=1、零碰撞/限位、探针逐位一致 | 本次提交 | 真机及 20k 重新训练不在本次验证范围 |
 | C-20261117-03 | 2026-11-17 10:25 | Codex Desktop / droq-repro | chore | `experiments/robopianist_rl/`、`experiments/droq_single_note/{reproduce.py,README.md,test_reproduce.py}`、`docs/piano_learning_mainline.md`、`docs/piano_imitation_data.md`、本台账自身行 | 迁入训练工程 13 个工作文件，保留原本地修改、新文件及 Apache 许可证。调整复现默认路径和现用说明，历史台账保留原位置 | Ubuntu 22.04 WSL：不含旧训练检出的隔离副本通过所有源码 SHA256 校验、train/replay 参数入口、旧结果验收、Bash 语法及 5 项单元测试。Windows：迁入文件中 11 个字节一致、2 个仅更新文档；活跃路径检查和 git diff --check 通过 | 未提交 | 本轮验证迁移路径，既有 Jetson MuJoCo 证据见 T-0061；默认依赖相邻 `robopianist` 环境 |
