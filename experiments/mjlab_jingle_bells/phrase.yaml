@@ -1,0 +1,15 @@
+format: piano_fingering/1
+title: Jingle Bells (refrain opening)
+tempo_bpm: 72
+events:
+  - {id: 1, hand: right, finger: index, note: 71, start: 0.5, end: 1.0, velocity: 85}
+  - {id: 2, hand: right, finger: index, note: 71, start: 1.333333333, end: 1.833333333, velocity: 85}
+  - {id: 3, hand: right, finger: index, note: 71, start: 2.166666667, end: 3.166666667, velocity: 85}
+  - {id: 4, hand: right, finger: index, note: 71, start: 3.833333333, end: 4.333333333, velocity: 85}
+  - {id: 5, hand: right, finger: index, note: 71, start: 4.666666667, end: 5.166666667, velocity: 85}
+  - {id: 6, hand: right, finger: index, note: 71, start: 5.5, end: 6.5, velocity: 85}
+  - {id: 7, hand: right, finger: index, note: 71, start: 7.166666667, end: 7.666666667, velocity: 85}
+  - {id: 8, hand: right, finger: index, note: 74, start: 8.0, end: 8.5, velocity: 85}
+  - {id: 9, hand: right, finger: index, note: 67, start: 8.833333333, end: 9.333333333, velocity: 85}
+  - {id: 10, hand: right, finger: index, note: 69, start: 9.666666667, end: 10.166666667, velocity: 85}
+  - {id: 11, hand: right, finger: index, note: 71, start: 10.5, end: 12.166666667, velocity: 85}
